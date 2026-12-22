@@ -25,6 +25,7 @@ import {
   Box,
   PenTool,
   Maximize2,
+  LogIn,
 } from 'lucide-react';
 
 // --- i18n ---
@@ -87,7 +88,7 @@ const translations = {
     contactEmail: 'Email', contactLine: 'LINE', contactLocation: 'Location',
     emailPlaceholder: 'Your email address', subscribeFree: 'Subscribe Free',
     // Footer
-    footerDesc: 'Architectural Manager based in Khon Kaen, Thailand. Available for freelance projects and collaborations.',
+    footerDesc: 'Architectural Manager based in Khon Kaen, Thailand.',
     followStudio: 'Follow the Studio', navigate: 'Navigate',
     privacy: 'Privacy', terms: 'Terms', sitemap: 'Sitemap', allRightsReserved: 'All Rights Reserved.',
     // Inquiry modal
@@ -167,7 +168,7 @@ const translations = {
     contactEmail: 'อีเมล', contactLine: 'LINE', contactLocation: 'ที่อยู่',
     emailPlaceholder: 'ที่อยู่อีเมลของคุณ', subscribeFree: 'สมัครฟรี',
     // Footer
-    footerDesc: 'ผู้จัดการด้านสถาปัตยกรรม ตั้งอยู่ที่ขอนแก่น ประเทศไทย รับงานฟรีแลนซ์และงานร่วมมือ',
+    footerDesc: 'ผู้จัดการด้านสถาปัตยกรรม ตั้งอยู่ที่ขอนแก่น ประเทศไทย',
     followStudio: 'ติดตามสตูดิโอ', navigate: 'นำทาง',
     privacy: 'นโยบาย', terms: 'ข้อกำหนด', sitemap: 'แผนผัง', allRightsReserved: 'สงวนลิขสิทธิ์',
     // Inquiry modal
@@ -1699,14 +1700,6 @@ const Navbar = () => {
                 {link.name}
               </a>
             ))}
-            <a
-              href="/services"
-              target="_blank"
-              rel="noopener noreferrer"
-              className={`text-[10px] uppercase tracking-[0.25em] font-bold transition-colors duration-300 ${isScrolled ? 'text-stone-400 hover:text-stone-900' : 'text-white/70 hover:text-white'}`}
-            >
-              {t('navServices')}
-            </a>
           </div>
 
           <div className="flex items-center gap-4">
@@ -1718,14 +1711,6 @@ const Navbar = () => {
             >
               {lang === 'en' ? 'TH' : 'EN'}
             </button>
-            {/* Available for work badge */}
-            <div className="hidden lg:flex items-center gap-2">
-              <span className="relative flex h-2 w-2">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-green-500"></span>
-              </span>
-              <span className={`text-[9px] font-bold uppercase tracking-[0.2em] ${isScrolled ? 'text-green-600' : 'text-green-400'}`}>{t('available')}</span>
-            </div>
             <button className={`hidden lg:flex p-2 transition-colors ${isScrolled ? 'text-stone-400 hover:text-stone-900' : 'text-white/70 hover:text-white'}`}>
               <Search className="w-4 h-4" />
             </button>
@@ -1734,6 +1719,13 @@ const Navbar = () => {
               className={`hidden lg:flex items-center px-5 py-2 text-[9px] font-bold uppercase tracking-[0.3em] border transition-all duration-300 ${isScrolled ? 'border-stone-900 text-stone-900 hover:bg-stone-900 hover:text-white' : 'border-white/60 text-white hover:bg-white hover:text-stone-900'}`}
             >
               {t('navContact')}
+            </a>
+            <a
+              href="/admin"
+              className={`hidden lg:flex p-2 transition-colors ${isScrolled ? 'text-stone-400 hover:text-stone-900' : 'text-white/70 hover:text-white'}`}
+              title="Admin Login"
+            >
+              <LogIn className="w-4 h-4" />
             </a>
             <button
               className={`lg:hidden p-2 ${isScrolled ? 'text-stone-900' : 'text-white'}`}
@@ -1763,15 +1755,6 @@ const Navbar = () => {
                 {link.name}
               </a>
             ))}
-            <a
-              href="/services"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-2xl font-display text-stone-800"
-              onClick={() => setIsMobileMenuOpen(false)}
-            >
-              {t('navServices')}
-            </a>
             {/* Mobile lang toggle */}
             <button
               onClick={() => { setLang(lang === 'en' ? 'th' : 'en'); setIsMobileMenuOpen(false); }}
