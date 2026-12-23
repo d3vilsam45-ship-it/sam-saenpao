@@ -3146,21 +3146,6 @@ export default function App() {
         )}
       </AnimatePresence>
 
-      {/* Floating Inquiry Button */}
-      <motion.button
-        onClick={() => setInquiryOpen(true)}
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: isLoading ? 0 : 1, y: isLoading ? 20 : 0 }}
-        transition={{ delay: 0.5, duration: 0.6 }}
-        className="fixed bottom-8 right-8 z-[90] flex items-center gap-3 bg-stone-900 text-white px-6 py-3.5 text-[9px] font-bold uppercase tracking-[0.3em] shadow-xl hover:bg-stone-700 transition-colors duration-300"
-      >
-        <span className="relative flex h-2 w-2">
-          <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
-          <span className="relative inline-flex rounded-full h-2 w-2 bg-green-500"></span>
-        </span>
-        {t('startProject')}
-      </motion.button>
-
       {/* Inquiry Modal */}
       <AnimatePresence>
         {inquiryOpen && (
